@@ -1,0 +1,35 @@
+{
+  "python_runtime": "3.13.18",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "format": "PNG / RGB / 8 bits per channel",
+  "bytes": 369287,
+  "max_bytes": 1048576,
+  "sha256": "d5a630bf5ebb6e55365379a2f10a2eb016766f5915845bc05ae57487cb4b9f73",
+  "png_chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+  ],
+  "png_chunk_crcs": "all valid",
+  "decompressed_scanlines": "correct full size",
+  "independent_output_directories": 2,
+  "byte_identical_runs": true,
+  "matches_committed_asset": true,
+  "files_written_per_run": [
+    "entry.png"
+  ],
+  "runtime_network": "none; standard-library file copy only",
+  "visual_review": [
+    "entry.png opened at 1024x1024",
+    "review/entry-300.png opened at 300x300"
+  ],
+  "makefun_bundle_check_submit": "not invoked; coordinator handles these"
+}
