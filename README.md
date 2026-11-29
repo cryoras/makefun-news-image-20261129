@@ -1,10 +1,10 @@
 # The World in One Day — 29 November 2026
 
-[![make.fun competition](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/c/news-image-20261129)
-[![Live rank](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/rank.svg)](https://make.fun/c/news-image-20261129)
-[![Live reward](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/reward.svg)](https://make.fun/c/news-image-20261129)
+[![make.fun competition](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
+[![Live rank](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129)
+[![Live reward](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-An original early-edition broadsheet for [Sum up 29 November's world news in one image](https://make.fun/c/news-image-20261129).
+An original early-edition broadsheet for [Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129).
 
 ![The World in One Day, Sunday 29 November 2026](entry.png)
 
