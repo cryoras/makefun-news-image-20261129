@@ -1,13 +1,13 @@
 {
-  "python_runtime": "3.13.18",
+  "python_runtime": "3.12.3",
   "dimensions": [
     1024,
     1024
   ],
   "format": "PNG / RGB / 8 bits per channel",
-  "bytes": 369287,
+  "bytes": 365045,
   "max_bytes": 1048576,
-  "sha256": "d5a630bf5ebb6e55365379a2f10a2eb016766f5915845bc05ae57487cb4b9f73",
+  "sha256": "4b0250c8b6296f0fc58ffe1161a099a7f66fdd50d5ea501d94bceee6315704c0",
   "png_chunks": [
     "IHDR",
     "IDAT",

@@ -4,16 +4,15 @@
 [![Live rank](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129)
 [![Live reward](https://make.fun/badge/news-image-20261129/cryoras/makefun-news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-An original early-edition broadsheet for [Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129).
+An original complete-day broadsheet for [Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129).
 
 ![The World in One Day, Sunday 29 November 2026](entry.png)
 
-Six reports cover Hormuz, England, Sydney, Seoul, Hanoi and New Zealand. Every
-printed fact has source notes in [the research file](research/news-2026-11-29.md),
-including local dates, independent origins, exclusions and verification limits.
-The Iranian navy's tanker account is explicitly attributed and unconfirmed;
-the weather item is a forecast; curriculum changes are plans. This is not a
-claim to cover the later events of a day that was still unfolding.
+Seven reports cover OPEC+, Spain, Ukraine, Congo, Pakistan–Saudi security, the
+France–South Africa rugby final and Australia's Bondi bravery award. Every
+printed fact has source notes in [the v2 research file](research/news-2026-11-29-v2.md),
+including first-report timing, independent origins, exclusions and verification
+limits. Official statements and tolls remain attributed where appropriate.
 
 ## Run
 

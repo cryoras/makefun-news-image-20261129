@@ -93,7 +93,8 @@ def diagram(p):
     p.ellipse((779, 294, 823, 338), outline=RED, width=3)
     p.line([(801, 294), (850, 281)], RED, 1)
     p.text((970, 302), "HORMUZ", 22, "Sans-Bold", NAVY, "rt")
-    p.text((682, 365), "GULF", 20, "Sans-Bold", NAVY)
+    # PAPER keeps the Gulf label legible against the navy water polygon.
+    p.text((682, 365), "GULF", 20, "Sans-Bold", PAPER)
     p.text((827, 451), "SCHEMATIC / NOT A SHIP TRACK", 12, "Sans-Bold", PAPER, "mt")
 
 
@@ -103,6 +104,21 @@ def medal(p, x, y):
     p.ellipse((x - 22, y + 36, x + 22, y + 80), GOLD, GOLD, 2)
     p.line([(x - 13, y + 58), (x + 13, y + 58)], PAPER, 4)
     p.line([(x, y + 45), (x, y + 71)], PAPER, 4)
+
+
+def ballot(p, x, y):
+    """Small ballot-box mark for the Spanish election story."""
+    p.rect((x, y + 18, x + 70, y + 70), TINT, NAVY, 3)
+    p.rect((x + 17, y, x + 53, y + 24), PAPER, NAVY, 3)
+    p.line([(x + 35, y + 4), (x + 35, y + 31)], RED, 4)
+    p.line([(x + 18, y + 47), (x + 30, y + 59), (x + 53, y + 35)], RED, 4)
+
+
+def burst(p, x, y):
+    """Abstract impact mark; it is an editorial symbol, not a casualty map."""
+    p.ellipse((x - 15, y - 15, x + 15, y + 15), RED, RED)
+    for dx, dy in [(-36, 0), (36, 0), (0, -36), (0, 36), (-25, -25), (25, 25)]:
+        p.line([(x, y), (x + dx, y + dy)], NAVY, 4)
 
 
 def runner(p, x, y):
@@ -118,49 +134,52 @@ def render(path):
     p.rect((0, 0, 1024, 132), INK)
     p.text((512, 18), "THE WORLD IN ONE DAY", 62, fill=PAPER, anchor="mt")
     p.text((512, 91), "SUNDAY 29 NOVEMBER 2026", 34, "Sans-Bold", GOLD, "mt")
-    p.text((36, 149), "EARLY EDITION", 18, "Sans-Bold", RED)
-    p.text((988, 149), "SIX REPORTS • FIVE REGIONS", 18, "Sans-Bold", NAVY, "rt")
+    p.text((36, 149), "COMPLETE EDITION", 18, "Sans-Bold", RED)
+    p.text((988, 149), "SEVEN REPORTS • SIX REGIONS", 18, "Sans-Bold", NAVY, "rt")
     p.line([(36, 177), (988, 177)], INK, 3)
 
-    p.text((36, 195), "MIDDLE EAST / SHIPPING", 20, "Sans-Bold", RED)
-    y = p.wrapped((36, 229), "Iran reports mine\nstrike on oil tanker", 605, 59, 61, "Serif-Bold")
-    y = p.wrapped((36, y + 13), "Navy says a tanker caught fire east of the Strait of Hormuz after hitting a mine.", 594, 28, 32)
-    p.text((36, 448), "IRANIAN CLAIM • NO INDEPENDENT CONFIRMATION", 16, "Sans-Bold", RED)
+    p.text((36, 195), "GLOBAL ENERGY / OPEC+", 20, "Sans-Bold", RED)
+    y = p.wrapped((36, 229), "OPEC+ leaves\n2027 plan open", 605, 59, 61, "Serif-Bold")
+    y = p.wrapped((36, y + 13), "Seven core members warn attacks and disrupted sea routes raise volatility; no 2027 quotas are published.", 594, 28, 32)
+    p.text((36, 448), "ENERGY SECURITY WARNING • NO NEW 2027 QUOTAS", 16, "Sans-Bold", RED)
     diagram(p)
     p.line([(36, 483), (988, 483)], INK, 3)
 
-    p.text((36, 503), "ENGLAND / EDUCATION", 20, "Sans-Bold", RED)
-    y = p.wrapped((36, 537), "England plans\nspeaking tests", 450, 44, 45, "Serif-Bold")
-    y = p.wrapped((36, y + 9), "New curriculum plans add a Year 6 assessment and media-literacy lessons.", 446, 27, 31)
+    p.text((36, 503), "SPAIN / ELECTION", 20, "Sans-Bold", RED)
+    y = p.wrapped((36, 537), "Spain swings\nright", 450, 44, 45, "Serif-Bold")
+    y = p.wrapped((36, y + 9), "PP + Vox clear a majority; Sánchez concedes after Sunday's vote.", 406, 27, 31)
+    ballot(p, 424, 629)
     if y > 746:
         raise ValueError("England panel overflow")
     p.line([(512, 505), (512, 734)], RULE)
-    p.text((539, 503), "SYDNEY / CIVILIAN COURAGE", 20, "Sans-Bold", RED)
-    y = p.wrapped((539, 537), "Bondi hero gets\nbravery honour", 449, 44, 45, "Serif-Bold")
-    y = p.wrapped((539, y + 9), "Ahmed Al-Ahmed receives the Cross of Valour for his actions in the 2025 attack.", 360, 27, 31)
-    medal(p, 954, 645)
+    p.text((539, 503), "UKRAINE / WAR", 20, "Sans-Bold", RED)
+    y = p.wrapped((539, 537), "Russian strikes\nkill at least five", 449, 44, 45, "Serif-Bold")
+    y = p.wrapped((539, y + 9), "Deadly attacks hit Vinnytsia, Odesa and Zaporizhzhia.", 365, 27, 31)
+    burst(p, 934, 671)
     if y > 746:
         raise ValueError("Sydney panel overflow")
     p.line([(36, 753), (988, 753)], INK, 2)
 
-    columns = [36, 363, 690]
-    p.line([(343, 774), (343, 961)], RULE)
-    p.line([(670, 774), (670, 961)], RULE)
+    columns = [24, 268, 512, 756]
+    p.line([(256, 774), (256, 961)], RULE)
+    p.line([(500, 774), (500, 961)], RULE)
+    p.line([(744, 774), (744, 961)], RULE)
     briefs = [
-        ("SEOUL / FIRE", "Two killed in\napartment fire", "Morning blaze leaves two others injured in Daechi-dong."),
-        ("HANOI / SPORT", "A city runs\nafter midnight", "Midnight marathon takes runners through Hanoi over 5 km to 42 km."),
-        ("NEW ZEALAND / WEATHER", "Storm warnings\nfor Monday", "Sunday alerts forecast heavy rain and strong South Island winds."),
+        ("DRC / HEALTH", "Ebola toll\npasses 6,000", "Official count crosses 6,000 as health workers face attacks."),
+        ("PAKISTAN / SAUDI", "Pakistan to\nreinforce Saudi", "Army announces an undisclosed deployment under its defence pact."),
+        ("TWICKENHAM / RUGBY", "France wins\nfirst Nations final", "Last-play try seals 40–34 over South Africa."),
+        ("AUSTRALIA / BONDI", "Bondi hero\nhonoured", "Ahmed Al-Ahmed receives Australia's Cross of Valour."),
     ]
     for x, (kicker, headline, deck) in zip(columns, briefs):
-        p.text((x, 775), kicker, 17, "Sans-Bold", NAVY)
-        y = p.wrapped((x, 805), headline, 298, 35, 37, "Serif-Bold")
-        y = p.wrapped((x, y + 10), deck, 295, 25, 29)
+        p.text((x, 775), kicker, 14, "Sans-Bold", NAVY)
+        y = p.wrapped((x, 805), headline, 220, 27, 29, "Serif-Bold")
+        y = p.wrapped((x, y + 8), deck, 220, 20, 23)
         if y > 976:
             raise ValueError(f"Brief overflow: {headline}: {y}")
 
     p.rect((0, 982, 1024, 1024), INK)
-    p.text((512, 989), "SOURCES: ANADOLU • AL JAZEERA • PA / ITV • SCHOOLS WEEK • REUTERS • ABC • SBS • MONEYTODAY", 13, "Sans-Bold", PAPER, "mt")
-    p.text((512, 1007), "VNEXPRESS • NHAN DAN • RNZ • 1NEWS     |     FULL SOURCE NOTES IN REPOSITORY", 12, "Sans-Bold", PAPER, "mt")
+    p.text((512, 989), "SOURCES: OPEC • AP • REUTERS • EFE • UKRINFORM • KYIV INDEPENDENT", 13, "Sans-Bold", PAPER, "mt")
+    p.text((512, 1007), "AFP • ABC AUSTRALIA     |     FULL SOURCE NOTES IN REPOSITORY", 12, "Sans-Bold", PAPER, "mt")
     p.image = p.image.resize((1024, 1024), Image.Resampling.LANCZOS)
     p.image.save(path, "PNG", optimize=True)
     print(f"Rendered {path}: {len(p.text_boxes)} text lines; all inside canvas")
